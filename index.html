@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mello Locações – Guindastes, Munck e Prancha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --verde:#1a5c10;
+  --verde-escuro:#0f3a09;
+  --verde-medio:#236e16;
+  --laranja:#f5a623;
+  --laranja-hover:#e09310;
+  --branco:#ffffff;
+  --cinza-claro:#f4f6f3;
+  --cinza:#8a8a8a;
+  --texto:#1a1a1a;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;color:var(--texto);background:#fff;overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(15,58,9,0.97);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:68px;
+  border-bottom:3px solid var(--laranja);
+}
+.nav-logo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.6rem;font-weight:900;color:#fff;
+  letter-spacing:1px;text-decoration:none;
+}
+.nav-logo span{color:var(--laranja)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.85);text-decoration:none;font-size:.95rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--laranja)}
+.nav-cta{
+  background:var(--laranja);color:#fff;font-weight:700;
+  padding:.5rem 1.3rem;border-radius:4px;text-decoration:none;
+  font-size:.9rem;transition:background .2s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--laranja-hover)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--verde-escuro) 0%,var(--verde) 60%,#1f6e12 100%);
+  display:flex;align-items:center;
+  padding:100px 5% 60px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content{position:relative;max-width:650px;animation:fadeUp .8s ease both}
+.hero-badge{
+  display:inline-block;background:var(--laranja);color:#fff;
+  font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:.35rem 1rem;border-radius:3px;margin-bottom:1.5rem;
+}
+.hero h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(3rem,7vw,5.5rem);font-weight:900;
+  color:#fff;line-height:.95;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.hero h1 span{color:var(--laranja);display:block}
+.hero p{
+  color:rgba(255,255,255,.8);font-size:1.15rem;line-height:1.7;
+  max-width:520px;margin-bottom:2.5rem;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--laranja);color:#fff;font-weight:700;font-size:1rem;
+  padding:.85rem 2rem;border-radius:4px;text-decoration:none;
+  transition:background .2s,transform .2s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{background:var(--laranja-hover);transform:translateY(-2px)}
+.btn-secondary{
+  background:transparent;color:#fff;font-weight:600;font-size:1rem;
+  padding:.85rem 2rem;border-radius:4px;text-decoration:none;
+  border:2px solid rgba(255,255,255,.4);
+  transition:border-color .2s,transform .2s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-secondary:hover{border-color:#fff;transform:translateY(-2px)}
+.hero-stats{
+  position:absolute;right:5%;bottom:60px;
+  display:flex;gap:2.5rem;
+  animation:fadeUp .8s .3s ease both;
+}
+.stat{text-align:center}
+.stat-num{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:2.8rem;font-weight:900;color:var(--laranja);line-height:1;
+}
+.stat-label{font-size:.8rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;margin-top:.25rem}
+.hero-line{
+  position:absolute;right:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(to bottom,transparent,var(--laranja),transparent);
+}
+
+/* SERVIÇOS */
+.services{padding:100px 5%;background:var(--cinza-claro)}
+.section-label{
+  font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--verde);
+  display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;
+}
+.section-label::before{content:'';width:32px;height:3px;background:var(--laranja)}
+.section-title{
+  font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4vw,3rem);
+  font-weight:900;text-transform:uppercase;color:var(--verde-escuro);line-height:1.05;
+  margin-bottom:3.5rem;
+}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.service-card{
+  background:#fff;border-radius:8px;overflow:hidden;
+  border-top:4px solid var(--laranja);
+  box-shadow:0 4px 24px rgba(0,0,0,.07);
+  transition:transform .3s,box-shadow .3s;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,.12)}
+.service-icon{
+  background:var(--verde);padding:2rem 2rem 1.5rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.service-icon svg{width:64px;height:64px;fill:none;stroke:var(--laranja);stroke-width:1.5}
+.service-body{padding:1.75rem 2rem 2rem}
+.service-body h3{
+  font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:800;
+  text-transform:uppercase;color:var(--verde-escuro);margin-bottom:.75rem;
+}
+.service-body p{color:#555;line-height:1.7;font-size:.95rem}
+.service-tag{
+  display:inline-block;background:rgba(30,92,16,.1);color:var(--verde);
+  font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:.3rem .75rem;border-radius:3px;margin-top:1.25rem;
+}
+
+/* SOBRE */
+.sobre{
+  padding:100px 5%;
+  background:var(--verde-escuro);
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+}
+.sobre-content .section-label{color:var(--laranja)}
+.sobre-content .section-label::before{background:var(--laranja)}
+.sobre-title{
+  font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4vw,3rem);
+  font-weight:900;text-transform:uppercase;color:#fff;line-height:1.05;
+  margin-bottom:1.5rem;
+}
+.sobre-title span{color:var(--laranja)}
+.sobre-content p{color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:1.25rem;font-size:1rem}
+.setores{margin-top:2.5rem}
+.setores h4{
+  font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;color:var(--laranja);margin-bottom:1rem;
+}
+.setor-tags{display:flex;flex-wrap:wrap;gap:.6rem}
+.setor-tag{
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);
+  font-size:.85rem;padding:.4rem .9rem;border-radius:4px;
+  border:1px solid rgba(255,255,255,.15);
+}
+.sobre-visual{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;
+}
+.sobre-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:1.75rem 1.5rem;text-align:center;
+}
+.sobre-card:first-child{grid-column:1/-1;background:rgba(245,166,35,.12);border-color:rgba(245,166,35,.3)}
+.sobre-num{
+  font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;
+  color:var(--laranja);line-height:1;
+}
+.sobre-card-label{color:rgba(255,255,255,.6);font-size:.85rem;margin-top:.4rem;text-transform:uppercase;letter-spacing:1px}
+
+/* DIFERENCIAIS */
+.diferenciais{padding:100px 5%;background:#fff}
+.diferenciais-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:3.5rem}
+.diff-item{
+  padding:2rem 1.5rem;border-left:3px solid var(--laranja);
+  background:var(--cinza-claro);border-radius:0 8px 8px 0;
+}
+.diff-icon{font-size:2rem;margin-bottom:1rem;line-height:1}
+.diff-item h4{
+  font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;
+  text-transform:uppercase;color:var(--verde-escuro);margin-bottom:.5rem;
+}
+.diff-item p{color:#666;font-size:.9rem;line-height:1.6}
+
+/* CONTATO */
+.contato{
+  padding:100px 5%;
+  background:linear-gradient(135deg,var(--verde-escuro) 0%,var(--verde) 100%);
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;
+}
+.contato .section-label{color:var(--laranja)}
+.contato .section-label::before{background:var(--laranja)}
+.contato-title{
+  font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4vw,3rem);
+  font-weight:900;text-transform:uppercase;color:#fff;line-height:1.05;
+  margin-bottom:1rem;
+}
+.contato-sub{color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:2.5rem;font-size:1rem}
+.contato-items{display:flex;flex-direction:column;gap:1.25rem}
+.contato-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  background:rgba(255,255,255,.07);border-radius:8px;padding:1.25rem 1.5rem;
+  border:1px solid rgba(255,255,255,.1);text-decoration:none;
+  transition:background .2s;
+}
+.contato-item:hover{background:rgba(255,255,255,.12)}
+.contato-item-icon{
+  width:44px;height:44px;border-radius:8px;background:var(--laranja);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.contato-item-icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+.contato-item-body{}
+.contato-item-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.5);margin-bottom:.2rem}
+.contato-item-value{color:#fff;font-size:1rem;font-weight:500}
+.map-wrap{border-radius:12px;overflow:hidden;border:3px solid rgba(245,166,35,.4);height:320px}
+.map-wrap iframe{width:100%;height:100%;border:0;display:block}
+
+/* FOOTER */
+footer{
+  background:var(--verde-escuro);border-top:3px solid var(--laranja);
+  padding:2rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{
+  font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;color:#fff;
+}
+.footer-logo span{color:var(--laranja)}
+footer p{color:rgba(255,255,255,.4);font-size:.85rem}
+
+/* WHATSAPP FLOAT */
+.wpp-float{
+  position:fixed;bottom:2rem;right:2rem;z-index:200;
+  width:58px;height:58px;border-radius:50%;background:#25d366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,.5);
+  text-decoration:none;transition:transform .2s;
+}
+.wpp-float:hover{transform:scale(1.1)}
+.wpp-float svg{width:30px;height:30px;fill:#fff}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero-stats{position:relative;right:auto;bottom:auto;margin-top:3rem;justify-content:center}
+  .sobre,.contato{grid-template-columns:1fr}
+  .map-wrap{height:220px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MELLO<span> LOCAÇÕES</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5542999754619" target="_blank" class="nav-cta">📞 Solicitar Orçamento</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Ponta Grossa – PR</div>
+    <h1>Locação de<span>Guindastes &amp; Munck</span></h1>
+    <p>Especialistas em movimentação de cargas verticais e horizontais. Segurança, qualidade e cumprimento de prazos em cada operação.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5542999754619" target="_blank" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a href="#servicos" class="btn-secondary">Ver Serviços ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Equipamentos</div></div>
+      <div class="stat"><div class="stat-num">6+</div><div class="stat-label">Setores Atendidos</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Comprometimento</div></div>
+    </div>
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="section-label">O que fazemos</div>
+  <h2 class="section-title">Nossos Equipamentos</h2>
+  <div class="services-grid">
+
+    <!-- Munck -->
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="52" width="40" height="14" rx="3"/>
+          <rect x="48" y="44" width="16" height="22" rx="3"/>
+          <rect x="64" y="50" width="10" height="8" rx="2"/>
+          <circle cx="18" cy="68" r="6"/>
+          <circle cx="38" cy="68" r="6"/>
+          <circle cx="58" cy="68" r="6"/>
+          <line x1="24" y1="52" x2="24" y2="24" stroke-linecap="round"/>
+          <line x1="24" y1="24" x2="56" y2="24" stroke-linecap="round"/>
+          <line x1="56" y1="24" x2="56" y2="44" stroke-linecap="round"/>
+          <line x1="56" y1="30" x2="44" y2="42" stroke-linecap="round" stroke-dasharray="3 3"/>
+          <circle cx="44" cy="43" r="3" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="service-body">
+        <h3>Caminhão Munck</h3>
+        <p>Ideal para cargas em locais de difícil acesso. Oferece precisão no içamento e posicionamento de materiais pesados, com agilidade e segurança.</p>
+        <span class="service-tag">Içamento Preciso</span>
+      </div>
+    </div>
+
+    <!-- Prancha -->
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="40" width="52" height="12" rx="3"/>
+          <rect x="56" y="36" width="16" height="16" rx="3"/>
+          <circle cx="16" cy="56" r="6"/>
+          <circle cx="32" cy="56" r="6"/>
+          <circle cx="48" cy="56" r="6"/>
+          <circle cx="66" cy="56" r="6"/>
+          <rect x="14" y="28" width="30" height="12" rx="2" stroke-dasharray="4 2"/>
+          <line x1="6" y1="40" x2="6" y2="36" stroke-linecap="round"/>
+          <line x1="6" y1="36" x2="14" y2="36" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="service-body">
+        <h3>Prancha</h3>
+        <p>Transporte seguro de cargas indivisíveis, equipamentos industriais e maquinários de grande porte. Capacidade para cargas excepcionais.</p>
+        <span class="service-tag">Cargas Pesadas</span>
+      </div>
+    </div>
+
+    <!-- Guindaste -->
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="70" x2="20" y2="16" stroke-linecap="round"/>
+          <line x1="20" y1="16" x2="60" y2="28" stroke-linecap="round"/>
+          <line x1="20" y1="20" x2="8" y2="30" stroke-linecap="round"/>
+          <line x1="60" y1="28" x2="60" y2="42" stroke-linecap="round"/>
+          <line x1="20" y1="30" x2="60" y2="28" stroke-linecap="round" stroke-dasharray="4 3"/>
+          <rect x="52" y="42" width="16" height="14" rx="2"/>
+          <rect x="8" y="60" width="24" height="10" rx="2"/>
+          <circle cx="12" cy="72" r="4"/>
+          <circle cx="28" cy="72" r="4"/>
+        </svg>
+      </div>
+      <div class="service-body">
+        <h3>Guindastes</h3>
+        <p>Alta capacidade de elevação para obras e instalações industriais. Atende projetos de grande porte com máxima segurança operacional.</p>
+        <span class="service-tag">Alta Capacidade</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-content">
+    <div class="section-label">Quem somos</div>
+    <h2 class="sobre-title">Experiência em <span>Movimentação de Cargas</span></h2>
+    <p>Somos uma empresa especializada no segmento de movimentação de cargas verticais e horizontais, com atuação em Ponta Grossa e região.</p>
+    <p>Segurança e qualidade em nossos serviços são o diferencial que resultam em garantias de cumprimento de prazos e bons resultados. Nosso maior objetivo é atender as necessidades dos clientes em toda e qualquer área.</p>
+    <div class="setores">
+      <h4>Setores Atendidos</h4>
+      <div class="setor-tags">
+        <span class="setor-tag">Industrial</span>
+        <span class="setor-tag">Mecânica</span>
+        <span class="setor-tag">Civil</span>
+        <span class="setor-tag">Naval</span>
+        <span class="setor-tag">Petroquímica</span>
+        <span class="setor-tag">Entre outros</span>
+      </div>
+    </div>
+  </div>
+  <div class="sobre-visual">
+    <div class="sobre-card">
+      <div class="sobre-num">✔</div>
+      <div class="sobre-card-label">Segurança &amp; Qualidade Garantidas</div>
+    </div>
+    <div class="sobre-card">
+      <div class="sobre-num">3</div>
+      <div class="sobre-card-label">Tipos de Equipamentos</div>
+    </div>
+    <div class="sobre-card">
+      <div class="sobre-num">6+</div>
+      <div class="sobre-card-label">Setores Atendidos</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="diferenciais">
+  <div class="section-label">Por que nos escolher</div>
+  <h2 class="section-title">Nossos Diferenciais</h2>
+  <div class="diferenciais-grid">
+    <div class="diff-item">
+      <div class="diff-icon">🛡️</div>
+      <h4>Segurança</h4>
+      <p>Operações realizadas com rigorosos protocolos de segurança e equipamentos certificados.</p>
+    </div>
+    <div class="diff-item">
+      <div class="diff-icon">⏱️</div>
+      <h4>Pontualidade</h4>
+      <p>Cumprimento de prazos é prioridade. Você pode contar com nossa equipe no horário combinado.</p>
+    </div>
+    <div class="diff-item">
+      <div class="diff-icon">🏗️</div>
+      <h4>Versatilidade</h4>
+      <p>Atendemos desde pequenas operações até grandes projetos industriais e de construção.</p>
+    </div>
+    <div class="diff-item">
+      <div class="diff-icon">📋</div>
+      <h4>Experiência</h4>
+      <p>Equipe treinada e experiente para garantir o melhor resultado em cada operação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div>
+    <div class="section-label">Fale conosco</div>
+    <h2 class="contato-title">Solicite seu Orçamento</h2>
+    <p class="contato-sub">Entre em contato conosco pelo WhatsApp ou visite-nos. Estamos prontos para atender seu projeto.</p>
+    <div class="contato-items">
+      <a href="https://wa.me/5542999754619" target="_blank" class="contato-item">
+        <div class="contato-item-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </div>
+        <div class="contato-item-body">
+          <div class="contato-item-label">WhatsApp</div>
+          <div class="contato-item-value">(42) 9 9975-4619</div>
+        </div>
+      </a>
+      <a href="https://instagram.com/mello.locacoes" target="_blank" class="contato-item">
+        <div class="contato-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>
+        </div>
+        <div class="contato-item-body">
+          <div class="contato-item-label">Instagram</div>
+          <div class="contato-item-value">@mello.locacoes</div>
+        </div>
+      </a>
+      <div class="contato-item" style="cursor:default">
+        <div class="contato-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <div class="contato-item-body">
+          <div class="contato-item-label">Endereço</div>
+          <div class="contato-item-value">Av. Presidente Kennedy, 15 — Cara-Cara, Ponta Grossa – PR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3604.7!2d-50.1630!3d-25.1200!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDA3JzEyLjAiUyA1MMKwMDknNDYuOCJX!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+        allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MELLO<span> LOCAÇÕES</span></div>
+  <p>© 2025 Mello Locações · Ponta Grossa – PR · Todos os direitos reservados</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5542999754619" target="_blank" class="wpp-float" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+</body>
+</html>
